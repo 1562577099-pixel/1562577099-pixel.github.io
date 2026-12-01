@@ -4,7 +4,7 @@ An illustrated portfolio: four quiet rooms, four tables, moving images and small
 
 Permanent website link: https://1562577099-pixel.github.io/?v=8. This fixed address always serves the current portfolio. Other homepage version parameters are normalized to it while preserving room anchors. Asset cache versions are independent of this permanent link.
 
-The separate ToyFight-style character portfolio is published at https://1562577099-pixel.github.io/toyfight/. The homepage is short; `/toyfight/store/` is a searchable object cabinet and `/toyfight/work/` opens its compact index view. Category and software filters combine with search, 8-item pages and direct page entry. Each project opens its own black introduction/video overlay with fullscreen video expansion. Four transparent display objects reference the artist's existing project imagery. It retains 61 routes, 11 personal videos and the procedural character models under `dist/toyfight/`. The 93 reference videos are served from the same origin. The root portfolio remains independent.
+The separate ToyFight-style character portfolio is published at https://1562577099-pixel.github.io/toyfight/. The homepage opens with the three characters, followed by a full-height blank CV section; `/toyfight/store/` is a searchable object cabinet and `/toyfight/work/` opens its compact index view. Category and software filters combine with search, 8-item pages and direct page entry. Each project opens its own black introduction/video overlay with fullscreen video expansion. Four transparent display objects reference the artist's existing project imagery. It retains 61 routes, 11 personal videos and the procedural character models under `dist/toyfight/`. The 93 reference videos are served from the same origin. The root portfolio remains independent.
 
 To refresh that version from the sibling `toyfight-replica` project, run `python tools/export-toyfight.py`, then `npm run check`. The exporter adjusts asset and navigation paths for the `/toyfight/` prefix. Publish by pushing the updated `dist/toyfight/` through the existing Pages workflow.
 
@@ -21,3 +21,4 @@ To preview locally: `python -m http.server 4173 --directory dist`.
 Run `npm run check` to validate media and asset references, all twelve animated entries, and spring convergence. Browser checks covered 320×568, 390×844, 768×1024, 844×390 and 1440×960, including room navigation, video previews and the uncropped portrait.
 
 Works, portrait, and portfolio content © Yuxin Gong. Third-party font and texture notices are in the website's Credits page and accompanying license files. No general reuse license is granted for portfolio works.
+

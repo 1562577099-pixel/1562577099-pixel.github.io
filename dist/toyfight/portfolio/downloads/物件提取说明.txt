@@ -1,0 +1,26 @@
+物件提取样例与文件
+
+使用模式：原生内置 image_gen，参考已有作品图进行透明背景提取。未使用 iii API 或其他图像服务。
+网站使用透明 WebP，压缩与格式转换保留 alpha；原始生成 PNG 留存在用户的 .codex/generated_images 目录。
+这些是陈列效果样例；生成式提取可能重绘少量细节，之后可替换为你从源工程导出的精确透明图。
+
+网站文件（相对于 D:/Miku/personal website/toyfight-replica）：
+dist/portfolio/objects/film-01.webp —— 树人宇宙植物头部
+dist/portfolio/objects/film-02.webp —— Layer Earth 地层小世界
+dist/portfolio/objects/film-05.webp —— Maya 立体书中的缝纫机与桌子
+dist/portfolio/objects/film-11.webp —— 手工毛线偶
+
+提示词共同要求：
+Use case: background-extraction. Asset type: transparent portfolio display object for a neutral minimal design gallery. Edit target: the supplied source image. Output a single centered object with actual transparent alpha, generous clean transparent padding, no text, no labels, no ground plane, no shadow outside the object. Use the provided project artwork faithfully.
+
+film-01：
+Extract ONLY the existing fantasy character's head from the left 3D viewport: pale side-profile head, lilac plant-like sculpted cap, light cyan branching tendrils and dark blue seed pods. Remove the entire software interface and UV texture sheet on the right. Preserve the exact sculpt design, textures, colors and side-profile viewpoint of the source. Include the crown tendrils and neck. Do not redesign it or add ornaments.
+
+film-02：
+Extract ONLY the colorful circular Earth cross-section artwork from inside the running program window. Keep the original flat hand-drawn multicolored concentric rings, tiny decorative figures within the globe and outer green details. Exclude the separate mushroom character to the right. Remove all code, window chrome, text label and star-field background. Preserve the exact artwork rather than turning it into a realistic sphere.
+
+film-05：
+Extract ONLY the black vintage sewing machine together with its black rectangular table from this actual pop-up-book scene. Preserve their original low-poly geometry, painted textures, tools on tabletop and perspective. Remove all walls, printed words, frames, book pages, stool, floor and other background elements. Keep a complete legible silhouette without inventing a new design.
+
+film-11：
+Precisely remove the cream background around this handmade doll. Keep the existing messy flax-yellow yarn hair, pale pink face, green eyes, tiny mouth, striped knitted sleeves, green woven torso and red stitches exactly as shown. Preserve original craft textures and silhouette. Do not stylize or re-render the doll. No additional objects.
