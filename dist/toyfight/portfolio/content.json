@@ -19,14 +19,23 @@
   "works": [
     {
       "id": "film-01",
-      "title": "角色造型研究",
+      "title": "树人宇宙",
       "category": "角色设计",
       "duration": 7.9333,
       "description": "从头部造型到发饰细节的三维角色研究，探索带有植物意象的人物形态。",
       "src": "/toyfight/portfolio/media/film-01.mp4",
       "poster": "/toyfight/portfolio/media/film-01.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "ZBrush",
+        "Substance 3D Painter",
+        "Maya"
+      ],
+      "objectLabel": "植物头部",
+      "displayImage": "/toyfight/portfolio/objects/film-01.webp",
+      "displayOrder": 0
     },
     {
       "id": "film-02",
@@ -37,7 +46,14 @@
       "src": "/toyfight/portfolio/media/film-02.mp4",
       "poster": "/toyfight/portfolio/media/film-02.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "interactive",
+      "software": [
+        "Processing"
+      ],
+      "objectLabel": "地层小世界",
+      "displayImage": "/toyfight/portfolio/objects/film-02.webp",
+      "displayOrder": 1
     },
     {
       "id": "film-03",
@@ -48,7 +64,13 @@
       "src": "/toyfight/portfolio/media/film-03.mp4",
       "poster": "/toyfight/portfolio/media/film-03.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "Blender"
+      ],
+      "objectLabel": "影像切片",
+      "displayOrder": 4
     },
     {
       "id": "film-04",
@@ -59,7 +81,11 @@
       "src": "/toyfight/portfolio/media/film-04.mp4",
       "poster": "/toyfight/portfolio/media/film-04.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [],
+      "objectLabel": "影像切片",
+      "displayOrder": 5
     },
     {
       "id": "film-05",
@@ -70,7 +96,14 @@
       "src": "/toyfight/portfolio/media/film-05.mp4",
       "poster": "/toyfight/portfolio/media/film-05.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "Maya"
+      ],
+      "objectLabel": "奶奶的缝纫机",
+      "displayImage": "/toyfight/portfolio/objects/film-05.webp",
+      "displayOrder": 3
     },
     {
       "id": "film-06",
@@ -81,7 +114,11 @@
       "src": "/toyfight/portfolio/media/film-06.mp4",
       "poster": "/toyfight/portfolio/media/film-06.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [],
+      "objectLabel": "影像切片",
+      "displayOrder": 6
     },
     {
       "id": "film-07",
@@ -92,7 +129,11 @@
       "src": "/toyfight/portfolio/media/film-07.mp4",
       "poster": "/toyfight/portfolio/media/film-07.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [],
+      "objectLabel": "影像切片",
+      "displayOrder": 10
     },
     {
       "id": "film-08",
@@ -103,7 +144,13 @@
       "src": "/toyfight/portfolio/media/film-08.mp4",
       "poster": "/toyfight/portfolio/media/film-08.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "interactive",
+      "software": [
+        "TouchDesigner"
+      ],
+      "objectLabel": "生成影像",
+      "displayOrder": 7
     },
     {
       "id": "film-09",
@@ -114,7 +161,11 @@
       "src": "/toyfight/portfolio/media/film-09.mp4",
       "poster": "/toyfight/portfolio/media/film-09.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [],
+      "objectLabel": "动画切片",
+      "displayOrder": 8
     },
     {
       "id": "film-10",
@@ -125,7 +176,11 @@
       "src": "/toyfight/portfolio/media/film-10.mp4",
       "poster": "/toyfight/portfolio/media/film-10.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [],
+      "objectLabel": "摄影切片",
+      "displayOrder": 9
     },
     {
       "id": "film-11",
@@ -136,7 +191,21 @@
       "src": "/toyfight/portfolio/media/film-11.mp4",
       "poster": "/toyfight/portfolio/media/film-11.jpg",
       "background": "#0d0d0e",
-      "textColor": "#f5f1e9"
+      "textColor": "#f5f1e9",
+      "group": "craft",
+      "software": [],
+      "objectLabel": "毛线偶",
+      "displayImage": "/toyfight/portfolio/objects/film-11.webp",
+      "displayOrder": 2
     }
-  ]
+  ],
+  "cabinet": {
+    "heading": "An Inventory of Little Worlds.",
+    "intro": "把影像里的一个小东西，放到这里。点开它，看看它来自哪个世界。",
+    "eyebrow": "Objects, films & experiments",
+    "homeHeading": "Take a closer look.",
+    "homeDescription": "角色、影像与交互实验，收进一个可以慢慢逛的陈列室。",
+    "homeLink": "Open the cabinet",
+    "softwareNote": "软件标签根据现有信息填写，未确认的作品暂标为“软件待补充”。"
+  }
 }

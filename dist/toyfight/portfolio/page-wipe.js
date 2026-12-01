@@ -10,7 +10,7 @@
   let entering=false;try{entering=Boolean(sessionStorage.getItem('portfolio-page-entry'));sessionStorage.removeItem('portfolio-page-entry');}catch{}
   // Legacy pages keep their original entry mask. Create the shared exit mask
   // only after interaction, so it cannot interfere with their React hydration.
-  if(entering&&!reduced&&document.querySelector('.character-stage'))ensureCurtain().animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-101%,0)'}],{duration:650,easing:'cubic-bezier(.76,0,.24,1)'});
+  if(entering&&!reduced&&document.querySelector('.character-stage,#cabinet'))ensureCurtain().animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-101%,0)'}],{duration:650,easing:'cubic-bezier(.76,0,.24,1)'});
   window.__portfolioNavigate=async path=>{
     if(pending)return;pending=true;try{sessionStorage.setItem('portfolio-page-entry','1');}catch{}
     ensureCurtain().classList.add('is-leaving');

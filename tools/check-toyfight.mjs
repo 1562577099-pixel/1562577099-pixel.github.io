@@ -25,8 +25,11 @@ for(const p of pages){
   }
 }
 const home=await readFile(resolve(base,'index.html'),'utf8'),config=JSON.parse(await readFile(resolve(base,'portfolio/content.json'),'utf8'));
-assert.equal((home.match(/class="work-section"/g)||[]).length,11);
-assert.equal((home.match(/class="work-panel"/g)||[]).length,11);
+assert.equal((home.match(/class="work-section"/g)||[]).length,0);
+assert.ok(!home.includes('<video'));
+assert.ok((await readFile(resolve(base,'store/index.html'),'utf8')).includes('id="cabinet"'));
+assert.ok((await readFile(resolve(base,'work/index.html'),'utf8')).includes('data-default-view="index"'));
+for(const work of config.works)for(const path of [work.src,work.poster,work.displayImage].filter(Boolean))assert.ok((await stat(resolve('dist',path.slice(1)))).isFile(),path);
 assert.ok(home.includes('/toyfight/portfolio/main.mjs'));
 assert.ok((await readFile(resolve(base,'portfolio/page-wipe.js'),'utf8')).includes("url.pathname='/toyfight'+url.pathname"));
 const map=await readFile(resolve(base,'replica/video-map.js'),'utf8');
