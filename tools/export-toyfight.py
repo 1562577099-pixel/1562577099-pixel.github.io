@@ -15,6 +15,10 @@ TEXT = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt', '.xml'}
 
 DEST.mkdir(parents=True, exist_ok=True)
 shutil.copytree(SOURCE / 'dist', DEST, dirs_exist_ok=True)
+retired_service = DEST / 'services' / 'index.html'
+if retired_service.exists():
+    assert retired_service.resolve().is_relative_to(DEST.resolve())
+    retired_service.unlink()
 
 # The Sites preview uses an external CDN for the reference videos to fit its
 # storage limit. GitHub Pages can serve the complete set from the same origin.

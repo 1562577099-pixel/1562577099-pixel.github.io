@@ -35,5 +35,6 @@ assert.ok((await readFile(resolve(base,'portfolio/page-wipe.js'),'utf8')).includ
 const map=await readFile(resolve(base,'replica/video-map.js'),'utf8');
 assert.ok(!map.includes('https://'),'Reference videos must remain on the same origin');
 assert.equal((map.match(/\/toyfight\/assets\/video\//g)||[]).length,93);
-assert.equal(pages.length,61);
+assert.equal(pages.length,60);
+assert.ok(!files.includes(resolve(base,'services/index.html')));
 console.log(`Verified ${pages.length} relocated pages, ${scripts.length} scripts, 11 personal videos and 93 same-origin reference videos.`);

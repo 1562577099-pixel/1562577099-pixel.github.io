@@ -1,6 +1,6 @@
 export function mountVideoTheater(videos){
-  const dialog=document.createElement('dialog');dialog.className='film-theater';dialog.setAttribute('aria-label','作品视频播放器');
-  dialog.innerHTML='<div class="film-theater-panel"></div><div class="film-theater-controls"><button class="film-sound" type="button" aria-label="关闭声音">Sound On</button><button class="film-close" type="button" aria-label="关闭视频返回作品">×</button></div>';
+  const dialog=document.createElement('dialog');dialog.className='film-theater';dialog.setAttribute('aria-label','Project video player');
+  dialog.innerHTML='<div class="film-theater-panel"></div><div class="film-theater-controls"><button class="film-sound" type="button" aria-label="Mute">Sound On</button><button class="film-close" type="button" aria-label="Close video">×</button></div>';
   document.body.append(dialog);
   const panel=dialog.querySelector('.film-theater-panel'),sound=dialog.querySelector('.film-sound');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,9 +12,9 @@ export function mountVideoTheater(videos){
     videos.forEach(other=>{if(other!==video)other.pause();});
     frame.style.backgroundImage=`url(${JSON.stringify(video.getAttribute('poster'))})`;
     frame.classList.add('playing');panel.append(video);video.controls=true;
-    dialog.setAttribute('aria-label',video.getAttribute('aria-label')+' · 视频播放器');
+    dialog.setAttribute('aria-label',video.getAttribute('aria-label')+' · Video player');
     dialog.showModal();previousOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
-    sound.textContent=video.muted?'Sound Off':'Sound On';sound.setAttribute('aria-label',video.muted?'打开声音':'关闭声音');
+    sound.textContent=video.muted?'Sound Off':'Sound On';sound.setAttribute('aria-label',video.muted?'Unmute':'Mute');
     animation=panel.animate([{transform:frameTransform(rect)},{transform:'translate3d(0,0,0) scale(1)'}],{duration:reduce.matches?0:620,easing:'cubic-bezier(.22,1,.36,1)'});
     video.play().catch(()=>{});dialog.querySelector('.film-close').focus({preventScroll:true});
   }
@@ -30,7 +30,7 @@ export function mountVideoTheater(videos){
   }
   dialog.querySelector('.film-close').addEventListener('click',close);
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
-  sound.addEventListener('click',()=>{if(!active)return;active.video.muted=!active.video.muted;sound.textContent=active.video.muted?'Sound Off':'Sound On';sound.setAttribute('aria-label',active.video.muted?'打开声音':'关闭声音');});
+  sound.addEventListener('click',()=>{if(!active)return;active.video.muted=!active.video.muted;sound.textContent=active.video.muted?'Sound Off':'Sound On';sound.setAttribute('aria-label',active.video.muted?'Unmute':'Mute');});
   for(const video of videos){
     const frame=video.closest('.film-frame'),button=frame.querySelector('.film-play');
     button.addEventListener('click',()=>open(video,frame,button));

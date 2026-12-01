@@ -3,10 +3,11 @@
   // Update retained reference navigation after hydration, without altering its
   // serialized React tree or the names of the former store products.
   window.addEventListener('load',()=>setTimeout(()=>{
-    document.querySelectorAll('header a[href$="/store"]').forEach(a=>{
+    document.querySelectorAll('a[href$="/store"]').forEach(a=>{
       const walker=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let node;
-      while(node=walker.nextNode())if(node.nodeValue.trim()==='Store')node.nodeValue=node.nodeValue.replace('Store','Objects');
+      while(node=walker.nextNode())if(node.nodeValue.trim()==='Store')node.nodeValue=node.nodeValue.replace('Store','VIDEO');
     });
+  document.querySelectorAll('a[href$="/services"],a[href$="/privacy-policy"]').forEach(a=>a.remove());
   },600));
   const nativeFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {

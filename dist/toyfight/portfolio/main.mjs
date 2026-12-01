@@ -1,20 +1,22 @@
-import {mountVideoTheater} from './video-theater.mjs?v=cabinet-1';
-import {mountCabinet} from './cabinet.mjs?v=cabinet-1';
+import {mountVideoTheater} from './video-theater.mjs?v=minka-2027-1';
+import {mountCabinet} from './cabinet.mjs?v=minka-2027-1';
+import {mountCV} from './cv-motion.mjs?v=minka-2027-1';
 const stage=document.querySelector('#character-stage');
-if(stage)import('./hero.mjs').then(({mountCharacters})=>mountCharacters(stage)).catch(error=>{console.error('Character scene:',error);stage.innerHTML='<p class="scene-loading">3D 场景暂时不可用，请使用支持 WebGL 的浏览器。</p>';});
-const videos=[...document.querySelectorAll('video')];
-if(videos.length)mountVideoTheater(videos);
-mountCabinet().catch(error=>{console.error(error);const grid=document.querySelector('.object-grid');if(grid)grid.textContent='作品暂时无法加载，请刷新重试。';});
-const videoVisibility=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)e.target.pause();}),{threshold:.05});videos.forEach(v=>videoVisibility.observe(v));
-const terminal=document.querySelector('#terminal'),command=document.querySelector('#command'),menu=document.querySelector('#mobile-menu');
-function openTerminal(){if(!terminal.open)terminal.showModal();command.focus();}
-document.querySelector('.terminal-toggle').addEventListener('click',openTerminal);
-document.querySelector('.mobile-menu-toggle').addEventListener('click',()=>menu.showModal());
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openTerminal();}});
-document.querySelector('#command-form').addEventListener('submit',e=>{e.preventDefault();const value=command.value.trim().toLowerCase();command.value='';
-  if(['bw','negative'].includes(value)){document.body.classList.toggle('effect-'+value);terminal.close();return;}
-  if(value==='reset'){document.body.classList.remove('effect-bw','effect-negative');terminal.close();return;}
-  terminal.close();const route=value==='home'?'/':value==='objects'?'/store':value==='work'?'/work':['services','connect','store'].includes(value)?'/'+value:null;if(route)(window.__portfolioNavigate||location.assign.bind(location))(route);
+if(stage)import('./hero.mjs?v=minka-2027-1').then(({mountCharacters})=>mountCharacters(stage)).catch(error=>{console.error(error);});
+const videos=[...document.querySelectorAll('video')];if(videos.length)mountVideoTheater(videos);
+mountCV();mountCabinet().catch(error=>{console.error(error);const grid=document.querySelector('.object-grid');if(grid)grid.textContent='Projects could not be loaded. Please refresh.';});
+const terminal=document.querySelector('#terminal'),menu=document.querySelector('#mobile-menu'),contact=document.querySelector('#contact-dialog');
+document.querySelector('.mobile-menu-toggle').addEventListener('click',()=>menu.showModal());menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
+document.querySelectorAll('[data-contact-open]').forEach(button=>button.addEventListener('click',()=>{if(menu.open)menu.close();if(!contact.open)contact.showModal();}));
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('[data-copy-email]');if(!button)return;
+ const status=button.closest('.contact-content')?.querySelector('.copy-status')||button.parentElement.querySelector('.copy-status');
+ try{await navigator.clipboard.writeText(button.dataset.copyEmail);if(status)status.textContent='Email copied.';}catch{if(status)status.textContent=button.dataset.copyEmail;}
 });
-for(const dialog of [terminal,menu])dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA/.test(event.target.tagName)&&!document.querySelector('dialog[open]')){event.preventDefault();terminal.showModal();document.querySelector('#command').focus();}});
+document.querySelector('#command-form').addEventListener('submit',event=>{
+ event.preventDefault();const input=document.querySelector('#command'),value=input.value.trim().toLowerCase();input.value='';terminal.close();
+ if(['bw','negative'].includes(value)){document.body.classList.toggle('effect-'+value);return;}
+ if(value==='reset'){document.body.classList.remove('effect-bw','effect-negative');return;}
+ const route={home:'/',work:'/work',connect:'/connect',video:'/store',store:'/store'}[value];if(route)(window.__portfolioNavigate||location.assign.bind(location))(route);
+});

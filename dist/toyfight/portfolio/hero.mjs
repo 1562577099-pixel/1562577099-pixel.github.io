@@ -7,7 +7,7 @@ export function mountCharacters(container) {
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
-  renderer.domElement.setAttribute('aria-label','三个低模角色，眼睛会跟随你的鼠标');renderer.domElement.setAttribute('role','img');
+  renderer.domElement.setAttribute('aria-label','Three characters whose eyes follow your cursor');renderer.domElement.setAttribute('role','img');
   container.append(renderer.domElement);
   scene.add(new T.HemisphereLight('#fff5df','#9b978e',2.6));
   const key=new T.DirectionalLight('#fff3df',3.5);key.position.set(-4,7,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.normalBias=.025;scene.add(key);
