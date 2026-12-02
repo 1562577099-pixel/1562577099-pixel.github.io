@@ -1,4 +1,4 @@
-"""Export the current ToyFight portfolio under /toyfight without changing the root site."""
+"""Export the current Minka portfolio under /minka and preserve old shared links."""
 import hashlib
 import html
 import json
@@ -9,8 +9,8 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / 'toyfight-replica'
-DEST = ROOT / 'dist' / 'toyfight'
-BASE = '/toyfight'
+DEST = ROOT / 'dist' / 'minka'
+BASE = '/minka'
 TEXT = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt', '.xml'}
 
 DEST.mkdir(parents=True, exist_ok=True)
@@ -49,13 +49,13 @@ for path in DEST.rglob('*'):
     text = text.replace('https://toyfight-study-miku.mythicgull18.chatgpt.site',
                         'https://1562577099-pixel.github.io' + BASE)
     if path.suffix == '.html':
-        text = re.sub(r'(\bhref=[\"\'])(/(?!/|toyfight(?:/|[\"\']))[^\"\']*)',
+        text = re.sub(r'(\bhref=[\"\'])(/(?!/|minka(?:/|[\"\']))[^\"\']*)',
                       lambda m: m[1] + BASE + m[2], text)
     if path == DEST / 'portfolio' / 'page-wipe.js':
         text = text.replace('location.assign(path);',
             "const url=new URL(path,location.href);if(url.origin===location.origin&&"
-            "url.pathname!=='/toyfight'&&!url.pathname.startsWith('/toyfight/'))"
-            "url.pathname='/toyfight'+url.pathname;location.assign(url.href);")
+            "url.pathname!=='/minka'&&!url.pathname.startsWith('/minka/'))"
+            "url.pathname='/minka'+url.pathname;location.assign(url.href);")
     path.write_text(text, encoding='utf8')
 
 (DEST / '.nojekyll').touch()
@@ -80,5 +80,22 @@ for path in DEST.rglob('*'):
         errors.append(f'GitHub file limit: {path.relative_to(DEST)}')
 if errors:
     raise RuntimeError('\n'.join(errors))
+# Old shared links redirect to the matching new page and preserve query/hash.
+for page in pages:
+    relative = page.relative_to(DEST)
+    route = '/' + str(relative.parent).replace('\\', '/').strip('.')
+    destination = BASE + route.rstrip('/') + '/'
+    old = ROOT / 'dist' / 'toyfight' / relative
+    old.parent.mkdir(parents=True, exist_ok=True)
+    old.write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Minka</title>'
+        f'<link rel="canonical" href="https://1562577099-pixel.github.io{destination}">'
+        f'<meta http-equiv="refresh" content="0;url={html.escape(destination)}">'
+        '<script>location.replace(' + json.dumps(destination) +
+        '+location.search+location.hash)</script>'
+        f'<a href="{html.escape(destination)}">Open portfolio</a></html>',
+        encoding='utf8')
 print(f'Exported {len(pages)} pages and {len(video_map)} local reference videos under {BASE}/')
 print(f'Export size: {sum(p.stat().st_size for p in DEST.rglob("*") if p.is_file()) / 1024**2:.1f} MiB')

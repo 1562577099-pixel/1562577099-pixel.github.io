@@ -4,7 +4,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import assert from 'node:assert/strict';
 
-const base=resolve('dist/toyfight');
+const base=resolve('dist/minka');
 async function walk(dir){return (await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?walk(resolve(dir,e.name)):resolve(dir,e.name)))).flat();}
 const files=await walk(base),scripts=files.filter(p=>['.js','.mjs'].includes(extname(p))),pages=files.filter(p=>extname(p)==='.html');
 const run=promisify(execFile);let next=0;
@@ -18,7 +18,7 @@ for(const p of pages){
   const source=await readFile(p,'utf8');
   for(const [,raw] of source.matchAll(/(?:src|href)=["'](\/[^"'#]*)/g)){
     if(raw.startsWith('//'))continue;
-    assert.ok(raw.startsWith('/toyfight/'),`${relative(base,p)} leaves its namespace: ${raw}`);
+    assert.ok(raw.startsWith('/minka/'),`${relative(base,p)} leaves its namespace: ${raw}`);
     const file=resolve('dist',decodeURIComponent(raw.split('?')[0].replace(/&amp;/g,'&')).slice(1));
     let info=await stat(file);if(info.isDirectory())info=await stat(resolve(file,'index.html'));
     assert.ok(info.isFile(),raw);
@@ -30,11 +30,18 @@ assert.ok(!home.includes('<video'));
 assert.ok((await readFile(resolve(base,'store/index.html'),'utf8')).includes('id="cabinet"'));
 assert.ok((await readFile(resolve(base,'work/index.html'),'utf8')).includes('data-default-view="index"'));
 for(const work of config.works)for(const path of [work.src,work.poster,work.displayImage].filter(Boolean))assert.ok((await stat(resolve('dist',path.slice(1)))).isFile(),path);
-assert.ok(home.includes('/toyfight/portfolio/main.mjs'));
-assert.ok((await readFile(resolve(base,'portfolio/page-wipe.js'),'utf8')).includes("url.pathname='/toyfight'+url.pathname"));
+assert.ok(home.includes('/minka/portfolio/main.mjs'));
+assert.ok((await readFile(resolve(base,'portfolio/page-wipe.js'),'utf8')).includes("url.pathname='/minka'+url.pathname"));
 const map=await readFile(resolve(base,'replica/video-map.js'),'utf8');
 assert.ok(!map.includes('https://'),'Reference videos must remain on the same origin');
-assert.equal((map.match(/\/toyfight\/assets\/video\//g)||[]).length,93);
+assert.equal((map.match(/\/minka\/assets\/video\//g)||[]).length,93);
 assert.equal(pages.length,60);
 assert.ok(!files.includes(resolve(base,'services/index.html')));
 console.log(`Verified ${pages.length} relocated pages, ${scripts.length} scripts, 11 personal videos and 93 same-origin reference videos.`);
+
+for(const page of ['index.html','work/index.html','store/index.html','connect/index.html']){
+ const shim=await readFile(resolve('dist/toyfight',page),'utf8');
+ assert.ok(shim.includes('location.replace("/minka/'));
+ assert.ok(!shim.includes('<video')&&!shim.includes('src='));
+}
+assert.ok(!home.includes('/toyfight/'));

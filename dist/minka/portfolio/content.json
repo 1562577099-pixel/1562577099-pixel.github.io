@@ -1,0 +1,225 @@
+{
+  "hero": {
+    "words": [
+      "Minka's",
+      "Portfolio",
+      "0802.exe"
+    ],
+    "ariaTitle": "Minka's Portfolio 0802.exe",
+    "tagline": "minkaaaaaaa",
+    "sceneHint": "Move your cursor. They are watching."
+  },
+  "footer": {
+    "line": "Minka Protfolio lab",
+    "email": "1562577099@qq.com",
+    "copyright": "YUXIN GONG_UPDATED IN 2027"
+  },
+  "works": [
+    {
+      "id": "film-01",
+      "title": "Treefolk Universe",
+      "category": "Character Design",
+      "duration": 7.9333,
+      "description": "A 3D character study, from the head shape to the details of its headdress, exploring a character with botanical elements.",
+      "src": "/minka/portfolio/media/film-01.mp4",
+      "poster": "/minka/portfolio/media/film-01.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "ZBrush",
+        "Adobe Substance 3D Painter",
+        "Autodesk Maya"
+      ],
+      "objectLabel": "Plant head",
+      "displayImage": "/minka/portfolio/objects/film-01.webp",
+      "displayOrder": 0
+    },
+    {
+      "id": "film-02",
+      "title": "Layer Earth · Interactive Demo",
+      "category": "Creative Coding",
+      "duration": 78.808005,
+      "description": "An interactive cross-section of the Earth that presents layers, colours and the relationships between them.",
+      "src": "/minka/portfolio/media/film-02.mp4",
+      "poster": "/minka/portfolio/media/film-02.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "interactive",
+      "software": [
+        "Processing"
+      ],
+      "objectLabel": "Earth cross-section",
+      "displayImage": "/minka/portfolio/objects/film-02.webp",
+      "displayOrder": 1
+    },
+    {
+      "id": "film-03",
+      "title": "Blender Animation",
+      "category": "3D Animation",
+      "duration": 180.01,
+      "description": "",
+      "src": "/minka/portfolio/media/film-03.mp4",
+      "poster": "/minka/portfolio/media/film-03.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "Blender"
+      ],
+      "objectLabel": "Film still",
+      "displayOrder": 4
+    },
+    {
+      "id": "film-04",
+      "title": "3D Animated Character",
+      "category": "3D Animation",
+      "duration": 166.25,
+      "description": "ROOTED",
+      "src": "/minka/portfolio/media/film-04.mp4",
+      "poster": "/minka/portfolio/media/film-04.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "ZBrush",
+        "Adobe Substance 3D Painter",
+        "Autodesk Maya"
+      ],
+      "objectLabel": "Film still",
+      "displayOrder": 5
+    },
+    {
+      "id": "film-05",
+      "title": "Maya · Pop-up Book",
+      "category": "3D Animation",
+      "duration": 108.483991,
+      "description": "A 3D pop-up book animation made in Maya, inspired by home. As the book opens, memories of home unfold step by step.",
+      "src": "/minka/portfolio/media/film-05.mp4",
+      "poster": "/minka/portfolio/media/film-05.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "3d",
+      "software": [
+        "Autodesk Maya"
+      ],
+      "objectLabel": "Sewing machine",
+      "displayImage": "/minka/portfolio/objects/film-05.webp",
+      "displayOrder": 3
+    },
+    {
+      "id": "film-06",
+      "title": "Montage Reel",
+      "category": "Motion Graphics",
+      "duration": 125.201995,
+      "description": "A collection of motion graphics combining typography, geometry, light and transitions.",
+      "src": "/minka/portfolio/media/film-06.mp4",
+      "poster": "/minka/portfolio/media/film-06.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [
+        "Adobe After Effects"
+      ],
+      "objectLabel": "Film still",
+      "displayOrder": 6
+    },
+    {
+      "id": "film-07",
+      "title": "Music Video",
+      "category": "Music Video",
+      "duration": 235.5,
+      "description": "This song was created to express the voices of people who seek social connection and recognition online, including, but not limited to, bronies in Chinese-speaking communities. It also draws on the two creators' own experiences.\n\nOnline interaction makes up a large part of many young people's social lives. For some, their entire social world has grown online, alongside the internet itself.\n\nThe brony community—fans of My Little Pony—is one such online community. In China, its members are largely teenagers and young adults. They organize in-person conventions and create fan works, music, animation and games. In the United States, bronies even became a social phenomenon in the 2010s.\n\nFor friends who may only meet offline once every six months, stepping away from their screens can reveal difficulties in everyday social interaction. When they see a friend's expressions and gestures in person, the protective barrier of the screen disappears. They are still learning how to make friends and how to be a friend.",
+      "src": "/minka/portfolio/media/film-07.mp4",
+      "poster": "/minka/portfolio/media/film-07.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [],
+      "objectLabel": "Film still",
+      "displayOrder": 10
+    },
+    {
+      "id": "film-08",
+      "title": "TouchDesigner · Motion Graphics",
+      "category": "Generative Art",
+      "duration": 90.345,
+      "description": "TouchDesigner visual experiments using video feedback, signals and particle images.",
+      "src": "/minka/portfolio/media/film-08.mp4",
+      "poster": "/minka/portfolio/media/film-08.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "interactive",
+      "software": [
+        "TouchDesigner"
+      ],
+      "objectLabel": "Generative image",
+      "displayOrder": 7
+    },
+    {
+      "id": "film-09",
+      "title": "Goodbye, Susan",
+      "category": "Animated Short",
+      "duration": 182.378667,
+      "description": "Hand-drawn and experimental animation in which emotions move between characters, colours and abstract imagery.",
+      "src": "/minka/portfolio/media/film-09.mp4",
+      "poster": "/minka/portfolio/media/film-09.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [
+        "TVPaint Animation"
+      ],
+      "objectLabel": "Animation still",
+      "displayOrder": 8
+    },
+    {
+      "id": "film-10",
+      "title": "Photography",
+      "category": "Photography",
+      "duration": 55.80575,
+      "description": "My friend Sun Chang on camera…",
+      "src": "/minka/portfolio/media/film-10.mp4",
+      "poster": "/minka/portfolio/media/film-10.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "moving",
+      "software": [
+        "Camera",
+        "Adobe Premiere Pro"
+      ],
+      "objectLabel": "Photographic still",
+      "displayOrder": 9
+    },
+    {
+      "id": "film-11",
+      "title": "A Little World in Yellow, Green and Blue",
+      "category": "Stop Motion",
+      "duration": 219.264,
+      "description": "Having lost her sense of purpose in the real world, Jane looks forward to the afterlife. She does not realize how much she still has to hold on to. Before she becomes fully part of the world beyond death, she fights to survive and rediscovers her desire to live.",
+      "src": "/minka/portfolio/media/film-11.mp4",
+      "poster": "/minka/portfolio/media/film-11.jpg",
+      "background": "#0d0d0e",
+      "textColor": "#f5f1e9",
+      "group": "craft",
+      "software": [
+        "Dragonframe",
+        "Adobe After Effects"
+      ],
+      "objectLabel": "Yarn puppet",
+      "displayImage": "/minka/portfolio/objects/film-11.webp",
+      "displayOrder": 2
+    }
+  ],
+  "cabinet": {
+    "heading": "An Inventory of Little Worlds.",
+    "intro": "",
+    "eyebrow": "Objects, films & experiments",
+    "softwareNote": ""
+  },
+  "contact": {
+    "email": "1562577099@qq.com",
+    "phone": "+8613301665151",
+    "phoneLabel": "+86 133 0166 5151"
+  }
+}
