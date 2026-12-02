@@ -1,8 +1,8 @@
-import {mountVideoTheater} from './video-theater.mjs?v=minka-2027-3';
-import {mountCabinet} from './cabinet.mjs?v=minka-2027-3';
-import {mountCV} from './cv-motion.mjs?v=minka-2027-3';
+import {mountVideoTheater} from './video-theater.mjs?v=minka-2027-4';
+import {mountCabinet} from './cabinet.mjs?v=minka-2027-4';
+import {mountCV} from './cv-motion.mjs?v=minka-2027-4';
 const stage=document.querySelector('#character-stage');
-if(stage)import('./hero.mjs?v=minka-2027-3').then(({mountCharacters})=>mountCharacters(stage)).catch(error=>{console.error(error);});
+if(stage)import('./hero.mjs?v=minka-2027-4').then(({mountCharacters})=>mountCharacters(stage)).catch(error=>{console.error(error);});
 const videos=[...document.querySelectorAll('video')];if(videos.length)mountVideoTheater(videos);
 mountCV();mountCabinet().catch(error=>{console.error(error);const grid=document.querySelector('.object-grid');if(grid)grid.textContent='Projects could not be loaded. Please refresh.';});
 const terminal=document.querySelector('#terminal'),menu=document.querySelector('#mobile-menu'),contact=document.querySelector('#contact-dialog');

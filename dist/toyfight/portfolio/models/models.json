@@ -1,38 +1,38 @@
 [
   {
-    "name": "Bob and olive scarf",
     "id": "bob-girl",
-    "file": "dist/portfolio/models/bob-girl.glb",
-    "meshes": 8,
-    "triangles": 3094,
-    "bytes": 346624,
+    "name": "Bob and olive scarf",
+    "file": "dist\\portfolio\\models\\bob-girl.glb",
+    "triangles": 7336,
+    "meshes": 5,
+    "bytes": 884764,
     "gazeNodes": [
-      "Gaze_Left",
-      "Gaze_Right"
+      "bob-girl_Gaze_Left",
+      "bob-girl_Gaze_Right"
     ]
   },
   {
-    "name": "Blonde and rose choker",
     "id": "blonde-girl",
-    "file": "dist/portfolio/models/blonde-girl.glb",
-    "meshes": 8,
-    "triangles": 3464,
-    "bytes": 386592,
+    "name": "Blonde and rose choker",
+    "file": "dist\\portfolio\\models\\blonde-girl.glb",
+    "triangles": 8088,
+    "meshes": 5,
+    "bytes": 984764,
     "gazeNodes": [
-      "Gaze_Left",
-      "Gaze_Right"
+      "blonde-girl_Gaze_Left",
+      "blonde-girl_Gaze_Right"
     ]
   },
   {
-    "name": "Curly yarn doll",
     "id": "yarn-doll",
-    "file": "dist/portfolio/models/yarn-doll.glb",
-    "meshes": 8,
-    "triangles": 8626,
-    "bytes": 944072,
+    "name": "Curly yarn doll",
+    "file": "dist\\portfolio\\models\\yarn-doll.glb",
+    "triangles": 13248,
+    "meshes": 5,
+    "bytes": 1640488,
     "gazeNodes": [
-      "Gaze_Left",
-      "Gaze_Right"
+      "yarn-doll_Gaze_Left",
+      "yarn-doll_Gaze_Right"
     ]
   }
 ]

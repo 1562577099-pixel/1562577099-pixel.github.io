@@ -1,7 +1,7 @@
 import * as T from '../vendor/three/three.module.js';
-import {createTrio} from './characters.mjs?v=approved-busts-1';
+import {createTrio} from './reference-characters.mjs?v=reference-1';
 
-export function mountCharacters(container){
+export async function mountCharacters(container){
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,1.8,-.8,.1,30);
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.outputColorSpace=T.SRGBColorSpace;
@@ -12,7 +12,7 @@ export function mountCharacters(container){
  scene.add(new T.AmbientLight('#fff4e4',.3));
  const key=new T.DirectionalLight('#fff0d4',2.2);key.position.set(-3,5,7);scene.add(key);
  const fill=new T.DirectionalLight('#e4ecff',.7);fill.position.set(4,2,4);scene.add(fill);
- const {root,rigs}=createTrio();scene.add(root);
+ const {root,rigs}=await createTrio();scene.add(root);
  camera.position.set(0,.50,10);camera.lookAt(0,.50,0);
  const pointer=new T.Vector2(),target=new T.Vector2(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=true,raf=0,last=0,settled=false,frames=0;
@@ -26,7 +26,7 @@ export function mountCharacters(container){
  function resize(){
   const {width,height}=container.getBoundingClientRect();if(!width||!height)return;
   renderer.setSize(width,height,false);
-  const aspect=width/height,worldWidth=Math.max(7.45,2.6*aspect),worldHeight=worldWidth/aspect;
+  const aspect=width/height,worldWidth=Math.max(8.25,2.6*aspect),worldHeight=worldWidth/aspect;
   camera.left=-worldWidth/2;camera.right=worldWidth/2;camera.top=worldHeight/2;camera.bottom=-worldHeight/2;
   camera.position.y=1.76-worldHeight/2;camera.lookAt(0,camera.position.y,0);camera.updateProjectionMatrix();
   settled=false;draw();request();
