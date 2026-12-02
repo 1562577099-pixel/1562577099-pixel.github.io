@@ -12,7 +12,3 @@
 .brand{width:auto;min-width:72px;height:42px;padding:0 15px;font:15px var(--mono);border-radius:5px}.brand:hover{background:#363338}.brand:focus-visible{outline-offset:4px}
 .cv-stage{isolation:isolate}.cv-window{translate:var(--window-x,0px) var(--window-y,0px);cursor:grab;touch-action:none}.cv-window-content{cursor:auto;touch-action:pan-y}.cv-window-bar{position:absolute;left:0;top:0;width:100%;height:9.5%;z-index:1;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}.cv-window-bar:focus-visible{outline:2px dotted #444;outline-offset:-4px}.cv-window.is-dragging,.cv-window.is-dragging .cv-window-bar{cursor:grabbing;user-select:none}.cv-window.is-front .cv-window-bar{box-shadow:inset 0 2px #d9d9d9}
 @media(max-width:760px){.brand{min-width:67px;height:40px;font-size:14px;padding:0 12px}.cv-window{translate:none;cursor:auto;touch-action:auto}.cv-window-bar{cursor:default}.cv-window.is-front .cv-window-bar{box-shadow:none}}
-
-/* Portraits show only heads and collars, tucked behind the title. */
-.intro-sequence .character-stage{height:clamp(220px,44svh,480px);overflow:hidden}.intro-sequence .hero h1{margin-top:-22px}
-@media(max-width:760px){.intro-sequence .character-stage{height:clamp(125px,35vw,250px);margin-top:0}.intro-sequence .hero h1{margin-top:-15px}}
