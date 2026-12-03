@@ -45,3 +45,14 @@ for(const page of ['index.html','work/index.html','store/index.html','connect/in
  assert.ok(!shim.includes('<video')&&!shim.includes('src='));
 }
 assert.ok(!home.includes('/toyfight/'));
+assert.ok(home.includes('class="hero portrait-cover"'));
+assert.ok(home.includes('/minka/portfolio/cover/portrait.png'));
+assert.equal((home.match(/class="portrait-hand /g)||[]).length,8);
+assert.equal((home.match(/class="portrait-eye"/g)||[]).length,22);
+assert.ok(!home.includes('id="character-stage"'));
+for(const route of ['work','store']){
+ const page=await readFile(resolve(base,route,'index.html'),'utf8');
+ assert.ok(page.includes('id="character-stage"'));
+ assert.ok(!page.includes('An Inventory of Little Worlds.'));
+ assert.ok(!page.includes('Objects, films &amp; experiments'));
+}
