@@ -1,5 +1,5 @@
 import {mountVideoTheater} from './video-theater.mjs?v=minka-portrait-1';
-import {mountCabinet} from './cabinet.mjs?v=minka-portrait-1';
+import {mountCabinet} from './cabinet.mjs?v=treefolk-turntable-1';
 import {mountCV} from './cv-motion.mjs?v=minka-portrait-1';
 const cover=document.querySelector('.portrait-cover');
 if(cover)import('./portrait-cover.mjs?v=minka-portrait-2').then(({mountPortraitCover})=>mountPortraitCover(cover)).catch(console.error);
