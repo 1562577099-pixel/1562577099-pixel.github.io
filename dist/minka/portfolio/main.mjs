@@ -2,7 +2,7 @@ import {mountVideoTheater} from './video-theater.mjs?v=minka-portrait-1';
 import {mountCabinet} from './cabinet.mjs?v=treefolk-turntable-1';
 import {mountCV} from './cv-motion.mjs?v=minka-portrait-1';
 const cover=document.querySelector('.portrait-cover');
-if(cover)import('./portrait-cover.mjs?v=minka-portrait-2').then(({mountPortraitCover})=>mountPortraitCover(cover)).catch(console.error);
+if(cover)import('./portrait-cover.mjs?v=eyes-flex-1').then(({mountPortraitCover})=>mountPortraitCover(cover)).catch(console.error);
 const stage=document.querySelector('#character-stage');
 if(stage)import('./hero.mjs?v=minka-portrait-1').then(({mountCharacters})=>mountCharacters(stage)).catch(error=>{console.error(error);});
 const videos=[...document.querySelectorAll('video')];if(videos.length)mountVideoTheater(videos);

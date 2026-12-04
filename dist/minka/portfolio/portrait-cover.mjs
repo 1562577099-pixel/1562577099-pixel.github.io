@@ -1,4 +1,4 @@
-import {mountRasterEyes} from './eyes.mjs?v=minka-portrait-1';
+import {mountRasterEyes} from './eyes.mjs?v=eyes-flex-1';
 import {mountPixelHands} from './hands.mjs?v=minka-portrait-1';
 
 export function mountPortraitCover(cover){

@@ -34,10 +34,37 @@ export function splitEyePixels(source,width,height){
  return {base,pupil};
 }
 
-export function pupilOffset(dx,dy,scale=1){
- const distance=Math.hypot(dx,dy)||1,strength=Math.min(1,distance/180);
- return {x:dx/distance*strength*1.7*scale,y:dy/distance*strength*(dy<0?2:.6)*scale};
+// The source pupil sits low in the shell. Calibrate its original pixels rather
+// than restricting downward movement around that already off-centre pose.
+export function measureEyeGeometry(source,width,height){
+ let left=width,right=-1,top=height,bottom=-1;
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const p=(y*width+x)*4;
+  if(source[p+3]===255&&Math.max(source[p],source[p+1],source[p+2])<90){
+   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+ }
+ if(right<0)return {neutralX:0,neutralY:0,radiusX:2.5,radiusY:2.5};
+ const radiusX=(right-left+1)/2,radiusY=(bottom-top+1)/2;
+ return {
+  neutralX:width/2-(left+right+1)/2,neutralY:height/2-(top+bottom+1)/2,
+  radiusX:Math.max(1,Math.min(4.2,width/2-radiusX-.6)),
+  radiusY:Math.max(1,Math.min(4.2,height/2-radiusY-.6))
+ };
 }
+
+const defaultGeometry={neutralX:0,neutralY:-3.5,radiusX:3.4,radiusY:3.9};
+export function pupilOffset(dx,dy,scale=1,geometry=defaultGeometry){
+ const distance=Math.hypot(dx,dy);
+ const strength=1-Math.exp(-distance/42);
+ const nx=distance?dx/distance:0,ny=distance?dy/distance:0;
+ return {
+  x:(geometry.neutralX+nx*strength*geometry.radiusX)*scale,
+  y:(geometry.neutralY+ny*strength*geometry.radiusY)*scale
+ };
+}
+
+export function gazeFollowFactor(elapsed){return 1-Math.exp(-Math.max(0,elapsed)/25);}
 
 export async function mountRasterEyes(cover){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,33 +80,62 @@ export async function mountRasterEyes(cover){
   await img.decode();
   const width=img.naturalWidth,height=img.naturalHeight,sampling=document.createElement('canvas');sampling.width=width;sampling.height=height;
   const ctx=sampling.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
-  const {base,pupil}=splitEyePixels(ctx.getImageData(0,0,width,height).data,width,height);
+  const pixels=ctx.getImageData(0,0,width,height).data;
+  const {base,pupil}=splitEyePixels(pixels,width,height),geometry=measureEyeGeometry(pixels,width,height);
   for(const [name,pixels] of [['eye-white',base],['eye-pupil',pupil]]){
    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;canvas.className=name;canvas.setAttribute('aria-hidden','true');
    canvas.getContext('2d').putImageData(new ImageData(pixels,width,height),0,0);el.append(canvas);
   }
-  el.classList.add('eye-ready');eyes.push({el,x:0,y:0,targetX:0,targetY:0});
+  const {x,y}=pupilOffset(0,0,1,geometry);
+  el.style.setProperty('--pupil-x',x+'px');el.style.setProperty('--pupil-y',y+'px');
+  el.classList.add('eye-ready');eyes.push({el,width,geometry,x,y,targetX:x,targetY:y});
  }
  cover.dataset.rasterEyes='ready';
- function reset(){eyes.forEach(eye=>{eye.targetX=eye.targetY=eye.x=eye.y=0;eye.el.style.setProperty('--pupil-x','0px');eye.el.style.setProperty('--pupil-y','0px');});}
- addEventListener('pointermove',event=>{
-  if(reduced.matches||cover.inert||cover.closest('main').hidden)return;
-  eyes.forEach(eye=>{
-   const r=eye.el.getBoundingClientRect();
-   const offset=pupilOffset(event.clientX-r.left-r.width/2,event.clientY-r.top-r.height/2,1);
-   eye.targetX=offset.x;eye.targetY=offset.y;
-  });
- },{passive:true});
- document.documentElement.addEventListener('pointerleave',reset);reduced.addEventListener('change',reset);
- let last=0;
- function frame(now){
-  requestAnimationFrame(frame);
-  if(now-last<1000/30)return;last=now;
-  if(document.hidden||reduced.matches||cover.inert||cover.closest('main').hidden)return;
+ let last=0,raf=0,pendingPointer=null;
+ const visible=()=>!document.hidden&&!cover.inert&&!cover.closest('main').hidden;
+ function schedule(){if(!raf&&!reduced.matches)raf=requestAnimationFrame(frame);}
+ function reset(immediate=false){
+  pendingPointer=null;
   for(const eye of eyes){
-   eye.x+=(eye.targetX-eye.x)*.16;eye.y+=(eye.targetY-eye.y)*.16;
+   const neutral=pupilOffset(0,0,1,eye.geometry);
+   eye.targetX=neutral.x;eye.targetY=neutral.y;
+   if(immediate){
+    eye.x=neutral.x;eye.y=neutral.y;
+    eye.el.style.setProperty('--pupil-x',eye.x+'px');eye.el.style.setProperty('--pupil-y',eye.y+'px');
+   }
+  }
+  if(immediate){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}else schedule();
+ }
+ function followPointer(event){
+  if(reduced.matches||!visible())return;
+  pendingPointer={x:event.clientX,y:event.clientY};schedule();
+ }
+ addEventListener('pointermove',followPointer,{passive:true});
+ addEventListener('pointerdown',followPointer,{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>reset());
+ addEventListener('blur',()=>reset());
+ addEventListener('resize',()=>reset());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset(true);});
+ reduced.addEventListener('change',()=>reset(true));
+ function frame(now){
+  raf=0;
+  if(!visible()||reduced.matches){last=0;return;}
+  // Coalesce pointer events and read layout once per display frame.
+  if(pendingPointer){
+   const pointer=pendingPointer;pendingPointer=null;
+   for(const eye of eyes){
+    const r=eye.el.getBoundingClientRect(),scale=r.width/eye.width||1;
+    const target=pupilOffset((pointer.x-r.left-r.width/2)/scale,(pointer.y-r.top-r.height/2)/scale,1,eye.geometry);
+    eye.targetX=target.x;eye.targetY=target.y;
+   }
+  }
+  const factor=gazeFollowFactor(last?Math.min(now-last,50):1000/60);last=now;
+  let moving=false;
+  for(const eye of eyes){
+   eye.x+=(eye.targetX-eye.x)*factor;eye.y+=(eye.targetY-eye.y)*factor;
+   if(Math.hypot(eye.targetX-eye.x,eye.targetY-eye.y)<.006){eye.x=eye.targetX;eye.y=eye.targetY;}else moving=true;
    eye.el.style.setProperty('--pupil-x',eye.x.toFixed(3)+'px');eye.el.style.setProperty('--pupil-y',eye.y.toFixed(3)+'px');
   }
+  if(moving||pendingPointer)schedule();else last=0;
  }
- requestAnimationFrame(frame);
 }
