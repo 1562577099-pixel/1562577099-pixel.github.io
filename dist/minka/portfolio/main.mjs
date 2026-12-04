@@ -7,7 +7,7 @@ if(cover)import('./portrait-cover.mjs?v=paired-eyes-1').then(({mountPortraitCove
 const stage=document.querySelector('#character-stage');
 if(stage){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();import('./hero.mjs?v=minka-portrait-1').then(({mountCharacters})=>mountCharacters(stage)).catch(console.error);}},{rootMargin:'160px'});observer.observe(stage);}
 const videos=[...document.querySelectorAll('video')],theater=videos.length?mountVideoTheater(videos):null;
-mountCV();const navigation=mountPageNavigation();mountCabinet({closeTheater:()=>theater?.close()}).catch(error=>{console.error(error);const grid=document.querySelector('.object-grid');if(grid)grid.textContent='Projects could not be loaded. Please refresh.';}).finally(()=>navigation.ready());
+mountCV();const navigation=mountPageNavigation();mountCabinet({closeTheater:()=>theater?.close()}).catch(error=>{console.error(error);const grid=document.querySelector('.object-grid');if(grid)grid.textContent='Projects could not be loaded. Please refresh.';}).finally(async()=>{await document.fonts?.ready;navigation.ready();});
 const terminal=document.querySelector('#terminal'),menu=document.querySelector('#mobile-menu'),contact=document.querySelector('#contact-dialog');
 document.querySelector('.mobile-menu-toggle').addEventListener('click',()=>menu.showModal());menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.close()));
 document.querySelectorAll('[data-contact-open]').forEach(button=>button.addEventListener('click',()=>{if(menu.open)menu.close();if(!contact.open)contact.showModal();}));
