@@ -72,21 +72,19 @@
     },
     {
       "id": "film-04",
-      "title": "3D Animated Character",
+      "title": "OPEN-PLAN",
       "category": "3D Animation",
       "duration": 166.25,
-      "description": "ROOTED",
+      "description": "Inspired by Edward Hopper's Western Motel, OPEN-PLAN is an animated short made in Unreal Engine 5. A woman waits alone in a sunlit room until its stillness becomes confinement. Choosing to stop waiting, she steps outside. The film explores the boundary between physical space and psychological isolation.\n\nMy role: Lead Creative & Environment Artist. I developed the initial concept and visual references, modelled the interior, contributed storyboards, and performed motion capture. The team shared motion capture, camera direction and character animation refinement.",
       "src": "/minka/portfolio/media/film-04.mp4",
-      "poster": "/minka/portfolio/media/film-04.jpg",
+      "poster": "/minka/portfolio/media/covers/open-plan-v1.webp",
       "background": "#0d0d0e",
       "textColor": "#f5f1e9",
       "group": "3d",
       "software": [
-        "ZBrush",
-        "Adobe Substance 3D Painter",
-        "Autodesk Maya"
+        "Unreal Engine 5"
       ],
-      "objectLabel": "Film still",
+      "objectLabel": "OPEN-PLAN film still",
       "displayOrder": 5
     },
     {
@@ -96,7 +94,7 @@
       "duration": 108.483991,
       "description": "A 3D pop-up book animation made in Maya, inspired by home. As the book opens, memories of home unfold step by step.",
       "src": "/minka/portfolio/media/film-05.mp4",
-      "poster": "/minka/portfolio/media/film-05.jpg",
+      "poster": "/minka/portfolio/media/covers/popup-book-home-v1.webp",
       "background": "#0d0d0e",
       "textColor": "#f5f1e9",
       "group": "3d",
@@ -198,7 +196,7 @@
       "duration": 219.264,
       "description": "Having lost her sense of purpose in the real world, Jane looks forward to the afterlife. She does not realize how much she still has to hold on to. Before she becomes fully part of the world beyond death, she fights to survive and rediscovers her desire to live.",
       "src": "/minka/portfolio/media/film-11.mp4",
-      "poster": "/minka/portfolio/media/yellow-green-blue-forest-cover.jpg",
+      "poster": "/minka/portfolio/media/covers/yellow-green-blue-title-v1.webp",
       "background": "#0d0d0e",
       "textColor": "#f5f1e9",
       "group": "craft",

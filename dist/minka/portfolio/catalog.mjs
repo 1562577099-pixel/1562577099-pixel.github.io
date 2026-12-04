@@ -1,4 +1,4 @@
-export const PAGE_SIZE=8;
+export const PAGE_SIZE=6;
 export function selectWorks(works,{q='',category='all',software='all'}={}){
   const query=q.trim().toLocaleLowerCase();
   return works.filter(w=>(category==='all'||w.group===category)&&(software==='all'||(w.software||[]).includes(software))&&(!query||[w.title,w.category,w.description,w.objectLabel,...(w.software||[])].join(' ').toLocaleLowerCase().includes(query)));

@@ -1,5 +1,5 @@
 import {mountVideoTheater} from './video-theater.mjs?v=minka-portrait-1';
-import {mountCabinet} from './cabinet.mjs?v=one-page-1';
+import {mountCabinet} from './cabinet.mjs?v=exhibition-1';
 import {mountCV} from './cv-motion.mjs?v=one-page-1';
 import {mountPageNavigation} from './navigation.mjs?v=one-page-1';
 const cover=document.querySelector('.portrait-cover');
