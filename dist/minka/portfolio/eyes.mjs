@@ -69,14 +69,8 @@ export function gazeFollowFactor(elapsed){return 1-Math.exp(-Math.max(0,elapsed)
 export async function mountRasterEyes(cover){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const elements=[...cover.querySelectorAll('.portrait-eye')],eyes=[];
- const mobilePositions=[
-  [31,24],[186,20],[343,32],[362,136],[376,546],[74,169],[296,157],[29,312],
-  [80,552],[29,228],[107,364],[56,446],[324,532],[208,539],[141,595],[355,619],
-  [24,630],[239,631],[185,142],[88,85],[366,440],[289,588]
- ];
  for(let i=0;i<elements.length;i++){
   const el=elements[i],img=el.querySelector('img');
-  el.style.setProperty('--mobile-left',mobilePositions[i][0]+'px');el.style.setProperty('--mobile-top',mobilePositions[i][1]+'px');
   await img.decode();
   const width=img.naturalWidth,height=img.naturalHeight,sampling=document.createElement('canvas');sampling.width=width;sampling.height=height;
   const ctx=sampling.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);

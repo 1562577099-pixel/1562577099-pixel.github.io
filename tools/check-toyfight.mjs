@@ -26,9 +26,10 @@ for(const p of pages){
 }
 const home=await readFile(resolve(base,'index.html'),'utf8'),config=JSON.parse(await readFile(resolve(base,'portfolio/content.json'),'utf8'));
 assert.equal((home.match(/class="work-section"/g)||[]).length,0);
-assert.ok(!home.includes('<video'));
-assert.ok((await readFile(resolve(base,'store/index.html'),'utf8')).includes('id="cabinet"'));
-assert.ok((await readFile(resolve(base,'work/index.html'),'utf8')).includes('data-default-view="index"'));
+assert.ok(home.includes('data-one-page'));
+assert.ok(home.includes('id="cabinet"'));
+assert.ok(home.includes('data-default-view="grid"'));
+assert.ok(home.includes('id="featured-video"'));
 for(const work of config.works)for(const path of [work.src,work.poster,work.displayImage].filter(Boolean))assert.ok((await stat(resolve('dist',path.slice(1)))).isFile(),path);
 assert.ok(home.includes('/minka/portfolio/main.mjs'));
 assert.ok((await readFile(resolve(base,'portfolio/page-wipe.js'),'utf8')).includes("url.pathname='/minka'+url.pathname"));
@@ -49,10 +50,10 @@ assert.ok(home.includes('class="hero portrait-cover"'));
 assert.ok(home.includes('/minka/portfolio/cover/portrait.png'));
 assert.equal((home.match(/class="portrait-hand /g)||[]).length,8);
 assert.equal((home.match(/class="portrait-eye"/g)||[]).length,22);
-assert.ok(!home.includes('id="character-stage"'));
-for(const route of ['work','store']){
+assert.equal((home.match(/id="character-stage"/g)||[]).length,1);
+assert.equal((home.match(/class="portrait-eye-pair"/g)||[]).length,11);
+for(const id of ['home','work','video','connect'])assert.ok(home.includes(`id="${id}"`));
+for(const [route,anchor] of [['work','work'],['store','video'],['connect','connect']]){
  const page=await readFile(resolve(base,route,'index.html'),'utf8');
- assert.ok(page.includes('id="character-stage"'));
- assert.ok(!page.includes('An Inventory of Little Worlds.'));
- assert.ok(!page.includes('Objects, films &amp; experiments'));
+ assert.ok(page.includes(`target.hash='${anchor}'`));assert.ok(page.includes('target.search=location.search'));
 }
