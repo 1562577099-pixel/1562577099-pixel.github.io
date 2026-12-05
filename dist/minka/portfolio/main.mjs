@@ -5,7 +5,7 @@ import {mountPageNavigation} from './navigation.mjs?v=one-page-1';
 const cover=document.querySelector('.portrait-cover');
 if(cover)import('./portrait-cover.mjs?v=paired-eyes-1').then(({mountPortraitCover})=>mountPortraitCover(cover)).catch(console.error);
 const stage=document.querySelector('#character-stage');
-if(stage){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();import('./hero.mjs?v=minka-portrait-1').then(({mountCharacters})=>mountCharacters(stage)).catch(console.error);}},{rootMargin:'160px'});observer.observe(stage);}
+if(stage){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();import('./hero.mjs?v=character-home-1').then(({mountCharacters})=>mountCharacters(stage)).catch(console.error);}},{rootMargin:'160px'});observer.observe(stage);}
 const videos=[...document.querySelectorAll('video')],theater=videos.length?mountVideoTheater(videos):null;
 mountCV();const navigation=mountPageNavigation();mountCabinet({closeTheater:()=>theater?.close()}).catch(error=>{console.error(error);const grid=document.querySelector('.object-grid');if(grid)grid.textContent='Projects could not be loaded. Please refresh.';}).finally(async()=>{await document.fonts?.ready;navigation.ready();});
 const terminal=document.querySelector('#terminal'),menu=document.querySelector('#mobile-menu'),contact=document.querySelector('#contact-dialog');

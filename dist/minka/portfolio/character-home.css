@@ -1,0 +1,17 @@
+/* Original trio and wordmark, over the current grey perspective-grid backdrop. */
+.intro-sequence .character-home{padding:105px 2vw 100px;background:#f4f4f4;isolation:isolate;justify-content:flex-end}
+.character-home .portrait-floor{top:63.5%;z-index:-1}
+.character-home-content{display:flex;flex-direction:column;align-items:center;position:relative;width:100%;max-width:1920px}
+.intro-sequence .character-home .character-stage{width:min(1450px,96vw);height:clamp(270px,58svh,650px);margin:0}
+.intro-sequence .character-home h1{max-width:100%;font-size:clamp(38px,6.6vw,144px);margin:-40px 0 0;flex-wrap:nowrap;gap:8px;line-height:1.08;white-space:nowrap}
+.character-home .hero-word{background:#e8e5e1;padding:.15em .18em .11em}
+.character-home .hero-word.word-0{background:#eae3f2}
+.character-home .hero-word:last-child{background:#efd6f1}
+.character-home .hero-year,.character-home .gaze-hint{bottom:30px}
+@media(max-width:760px){
+ .intro-sequence .character-home{padding:92px 3vw 95px;min-height:540px}
+ .intro-sequence .character-home .character-stage{width:100vw;height:clamp(240px,49svh,440px)}
+ .intro-sequence .character-home h1{font-size:clamp(20px,6.6vw,50px);gap:3px;margin:-15px 0 0}
+ .character-home .hero-year{bottom:48px}
+ .character-home .gaze-hint{bottom:25px}
+}

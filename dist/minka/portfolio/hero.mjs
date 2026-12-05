@@ -23,7 +23,7 @@ export function mountCharacters(container) {
   window.addEventListener('pointermove',move,{passive:true});
   window.addEventListener('pointerleave',()=>target.set(0,0));
   const visibility=new IntersectionObserver(([e])=>{visible=e.isIntersecting;},{rootMargin:'100px'});visibility.observe(container);
-  function animate(time){raf=requestAnimationFrame(animate);if(!visible||document.hidden||time-last<1000/45)return;last=time;pointer.lerp(target,.085);
+  function animate(time){raf=requestAnimationFrame(animate);if(!visible||document.hidden||container.closest('[inert]')||time-last<1000/45)return;last=time;pointer.lerp(target,.085);
     rigs.forEach((c,i)=>{
       c.head.rotation.y=T.MathUtils.clamp(pointer.x*.115-(i-1)*.015,-.18,.18);c.head.rotation.x=-pointer.y*.065;
       if(!prefersReduced)c.root.position.y=(i===1?.12:0)+Math.sin(time*.0008+i*1.7)*.025;

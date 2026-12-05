@@ -48,12 +48,11 @@ for(const page of ['index.html','work/index.html','store/index.html','connect/in
  assert.ok(!shim.includes('<video')&&!shim.includes('src='));
 }
 assert.ok(!home.includes('/toyfight/'));
-assert.ok(home.includes('class="hero portrait-cover"'));
-assert.ok(home.includes('/minka/portfolio/cover/portrait.png'));
-assert.equal((home.match(/class="portrait-hand /g)||[]).length,8);
-assert.equal((home.match(/class="portrait-eye"/g)||[]).length,22);
+assert.ok(home.includes('class="hero character-home"'));
+assert.ok(home.includes('class="portrait-floor"'));
+assert.equal((home.match(/class="hero-word /g)||[]).length,3);
+assert.ok(home.indexOf('id="character-stage"')<home.indexOf('id="work"'));
 assert.equal((home.match(/id="character-stage"/g)||[]).length,1);
-assert.equal((home.match(/class="portrait-eye-pair"/g)||[]).length,11);
 for(const id of ['home','work','video','connect'])assert.ok(home.includes(`id="${id}"`));
 for(const [route,anchor] of [['work','work'],['store','video'],['connect','connect']]){
  const page=await readFile(resolve(base,route,'index.html'),'utf8');
