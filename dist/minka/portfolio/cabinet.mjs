@@ -1,10 +1,10 @@
 import {selectWorks,paginate} from './catalog.mjs?v=exhibition-1';
-import {mountExhibition} from './exhibition.mjs?v=exhibition-1';
+import {mountExhibition} from './exhibition.mjs?v=exhibition-2';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const duration=n=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
 export async function mountCabinet({closeTheater=()=>Promise.resolve()}={}){
   const root=document.querySelector('#cabinet');if(!root)return;
-  const config=await fetch(new URL('./content.json?v=exhibition-1',import.meta.url)).then(r=>{if(!r.ok)throw Error('Projects could not be loaded.');return r.json();});
+  const config=await fetch(new URL('./content.json?v=exhibition-2',import.meta.url)).then(r=>{if(!r.ok)throw Error('Projects could not be loaded.');return r.json();});
   const works=[...config.works].sort((a,b)=>(a.displayOrder??100)-(b.displayOrder??100)),grid=root.querySelector('.object-grid'),search=root.querySelector('#project-search'),software=root.querySelector('#software-filter'),dialog=document.querySelector('#project-detail'),video=dialog.querySelector('video');
   const defaults={q:'',category:'all',software:'all',view:root.dataset.defaultView||'grid',page:1};
   let state={...defaults},selected=null,opener=null,ownsEntry=false;

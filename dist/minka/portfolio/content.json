@@ -33,7 +33,7 @@
       ],
       "objectLabel": "Plant head",
       "displayImage": "/minka/portfolio/objects/film-01.webp",
-      "displayOrder": 0
+      "displayOrder": 2
     },
     {
       "id": "film-02",
@@ -51,7 +51,7 @@
       ],
       "objectLabel": "Earth cross-section",
       "displayImage": "/minka/portfolio/objects/film-02.webp",
-      "displayOrder": 1
+      "displayOrder": 3
     },
     {
       "id": "film-03",
@@ -68,7 +68,7 @@
         "Blender"
       ],
       "objectLabel": "Film still",
-      "displayOrder": 4
+      "displayOrder": 5
     },
     {
       "id": "film-04",
@@ -85,7 +85,7 @@
         "Unreal Engine 5"
       ],
       "objectLabel": "OPEN-PLAN film still",
-      "displayOrder": 5
+      "displayOrder": 6
     },
     {
       "id": "film-05",
@@ -103,7 +103,7 @@
       ],
       "objectLabel": "Sewing machine",
       "displayImage": "/minka/portfolio/objects/film-05.webp",
-      "displayOrder": 3
+      "displayOrder": 4
     },
     {
       "id": "film-06",
@@ -120,7 +120,7 @@
         "Adobe After Effects"
       ],
       "objectLabel": "Film still",
-      "displayOrder": 6
+      "displayOrder": 7
     },
     {
       "id": "film-07",
@@ -152,7 +152,7 @@
         "TouchDesigner"
       ],
       "objectLabel": "Generative image",
-      "displayOrder": 7
+      "displayOrder": 8
     },
     {
       "id": "film-09",
@@ -161,7 +161,7 @@
       "duration": 182.378667,
       "description": "Hand-drawn and experimental animation in which emotions move between characters, colours and abstract imagery.",
       "src": "/minka/portfolio/media/film-09.mp4",
-      "poster": "/minka/portfolio/media/film-09.jpg",
+      "poster": "/minka/portfolio/media/covers/goodbye-susan-portrait-v1.webp",
       "background": "#0d0d0e",
       "textColor": "#f5f1e9",
       "group": "moving",
@@ -169,7 +169,7 @@
         "TVPaint Animation"
       ],
       "objectLabel": "Animation still",
-      "displayOrder": 8
+      "displayOrder": 0
     },
     {
       "id": "film-10",
@@ -206,7 +206,7 @@
       ],
       "objectLabel": "Yarn puppet",
       "displayImage": "/minka/portfolio/objects/film-11.webp",
-      "displayOrder": 2
+      "displayOrder": 1
     }
   ],
   "cabinet": {

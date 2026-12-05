@@ -4,8 +4,6 @@ export function mountExhibition(root,{onOpen}={}){
  if(!root)return;
  const viewport=root.querySelector('.exhibition-viewport'),track=root.querySelector('.exhibition-track'),groups=[...root.querySelectorAll('.exhibition-group')],toggle=root.querySelector('.exhibition-toggle'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const speed=38;let groupWidth=0,visible=false;
- const initial=new URLSearchParams(location.search).get('film');
- if(initial)for(const group of groups){const children=[...group.children],index=children.findIndex(card=>card.dataset.exhibitProject===initial);if(index>0)group.append(...children.slice(index),...children.slice(0,index));}
  function measure(){groupWidth=groups[0].getBoundingClientRect().width;root.style.setProperty('--exhibition-duration',exhibitionTiming(groupWidth,speed)+'s');}
  function updateVisibility(){root.dataset.exhibitionVisible=String(visible&&!document.hidden);}
  function browse(){
